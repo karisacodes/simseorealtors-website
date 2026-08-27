@@ -1,0 +1,95 @@
+/* ==========================================================================
+   SIMSEO REALTORS — index.html / live.html specific layout
+   Design tokens, glass, nav, footer, modal etc. live in theme.css
+   ========================================================================== */
+
+body{ padding-top:96px; }
+
+/* --- Hero --- */
+.hero-photo{
+  position:relative; height:min(86vh,860px); min-height:560px;
+  overflow:hidden; display:flex; align-items:flex-end;
+  margin-top:-96px;
+}
+.hero-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero-photo .overlay{
+  position:absolute; inset:0;
+  background:linear-gradient(0deg, rgba(6,13,20,0.86) 0%, rgba(6,13,20,0.46) 46%, rgba(6,13,20,0.10) 72%);
+}
+.hero-content{ position:relative; z-index:2; width:100%; padding:0 24px 72px; color:#f5fafd; max-width:1200px; margin:0 auto; }
+.hero-content .eyebrow{ color:#ff9a5c; }
+.hero-content .eyebrow::before{ background:#ff9a5c; }
+.hero-content h1{ color:#f5fafd; max-width:16ch; text-shadow:0 2px 24px rgba(0,0,0,0.35); }
+.hero-content p{ color:rgba(245,250,253,0.92); margin-top:1rem; font-size:1.08rem; text-shadow:0 1px 16px rgba(0,0,0,0.4); }
+
+/* --- About --- */
+.about-section p{ margin:0 auto; color:var(--muted); }
+
+/* --- Services badge strip --- */
+.badge-strip{ margin-top:2.6rem; }
+
+/* --- Manager message --- */
+.manager-message .container{ padding:0 24px; }
+.manager-card{
+  border-radius:var(--radius-lg);
+  padding:2.6rem;
+  display:flex; flex-wrap:wrap; align-items:center; gap:2.4rem;
+  justify-content:center;
+  text-align:left;
+}
+.manager-photo img{
+  width:170px; height:170px; border-radius:50%; object-fit:cover;
+  border:3px solid var(--surface-strong);
+  box-shadow:var(--shadow-soft);
+}
+.manager-text{ max-width:600px; }
+.manager-text h3{ color:var(--accent); margin-bottom:0.9rem; }
+.manager-text p{ color:var(--text); margin-bottom:0.9rem; font-size:1.02rem; }
+.manager-text .signature{ color:var(--muted); font-weight:700; font-size:0.92rem; }
+
+/* --- Featured properties --- */
+.more-properties{ margin-top:2.4rem; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+
+/* --- Visit section --- */
+.visit-form{ max-width:520px; margin:2.2rem auto 0; display:flex; flex-direction:column; gap:14px; }
+.visit-form input{
+  padding:0.95rem 1.1rem; border-radius:var(--radius-sm);
+  border:1px solid var(--border-soft); background:var(--surface-soft);
+  font-size:0.98rem; color:var(--text); font-family:inherit;
+}
+.visit-form input::placeholder{ color:var(--muted); }
+.visit-form button{
+  padding:0.95rem 1.1rem; border-radius:999px; border:none;
+  background:linear-gradient(160deg, var(--accent), var(--accent-2));
+  color:var(--accent-ink); font-weight:700; cursor:pointer;
+  transition:transform .3s ease;
+}
+.visit-form button:hover{ transform:translateY(-4px); }
+
+/* --- Contact --- */
+.contact-section{ background:var(--bg-2); }
+.contact-grid{ margin-top:2.6rem; }
+.contact-item{
+  padding:2rem 1.4rem; text-align:center; border-radius:var(--radius-md);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.contact-item i{ font-size:1.9rem; color:var(--accent); }
+.contact-item a{ color:var(--text); text-decoration:none; }
+.contact-item a:hover{ color:var(--accent); }
+
+/* --- Live page --- */
+.live-hero{ padding:5.4rem 0 2rem; text-align:center; }
+.live-container{
+  max-width:900px; margin:0 auto; border-radius:var(--radius-lg);
+  overflow:hidden; box-shadow:var(--shadow); background:#000;
+}
+.live-container iframe{ width:100%; height:500px; border:none; display:block; }
+.live-logo{ margin-top:2.4rem; text-align:center; }
+.live-logo img{ width:100px; height:100px; margin:0 auto 1rem; }
+.live-logo p{ font-size:1.15rem; color:var(--muted); font-weight:700; }
+
+@media (max-width: 768px){
+  .manager-card{ flex-direction:column; text-align:center; }
+  .manager-text{ text-align:center; }
+  .live-container iframe{ height:280px; }
+}

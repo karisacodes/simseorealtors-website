@@ -1,0 +1,72 @@
+/* ==========================================================================
+   SIMSEO REALTORS — vehicles.html specific layout
+   Design tokens, glass, nav, footer, modal etc. live in theme.css
+   ========================================================================== */
+
+body{ padding-top:96px; }
+
+.vehicles-hero{ padding:3.6rem 0 1rem; text-align:center; }
+
+.vehicle-gallery{ padding-top:1rem; }
+
+/* Swiper sits inside the .card in place of .frame.
+
+   width:100% is declared explicitly here, not just aspect-ratio. .card is
+   a column-direction flex container, so .vehicle-swiper's width would
+   normally come from the default flex stretch behavior — no explicit
+   value needed, and that alone does render correctly. But Swiper's own
+   base CSS puts overflow:clip (with overflow:hidden as its fallback) on
+   this exact element, and confirmed by testing against the real Swiper
+   library directly: aspect-ratio + overflow:clip + a width that's only
+   implicit via flex-stretch is enough ambiguity that Swiper's own size
+   measurement reads the container as 0x0 the instant it initializes,
+   before flex stretch has resolved anything for it to read — collapsing
+   every slide and photo in the carousel to nothing. An explicit width:100%
+   removes that ambiguity so there's never a 0-width moment for Swiper to
+   measure, regardless of init timing. */
+.vehicle-card .swiper.vehicle-swiper{
+  aspect-ratio:4/3;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+}
+/* .swiper-wrapper and .swiper-slide match Swiper's own default CSS
+   (flex row, width/height:100%) — Swiper's JS measures and positions
+   these two elements directly, so they stay in the plain, normal-flow
+   shape it expects.
+
+   The <img> is the one deliberate departure: absolute + inset:0 instead
+   of width/height:100%. A replaced element (img) sized with a percentage
+   height, nested inside a flex item, inside an aspect-ratio box, is a
+   separate, known Chromium edge case — that size calculation can fail to
+   converge and gets clamped to the engine's internal maximum layout size
+   (~33,554,432px), which is the "stretches to infinity, near-solid-color"
+   bug reported earlier. inset:0 against .swiper-slide (sized by the
+   normal flex/percentage chain above it, which is not the buggy
+   combination) is pure geometry for the img, sidestepping that bug
+   without touching how Swiper manages its own elements. */
+.vehicle-card .swiper-wrapper{
+  display:flex; flex-wrap:nowrap; width:100%; height:100%;
+}
+.vehicle-card .swiper-slide{
+  flex-shrink:0; width:100%; height:100%; position:relative;
+}
+.vehicle-card .swiper-slide img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+}
+.vehicle-card .swiper-button-next,
+.vehicle-card .swiper-button-prev{
+  color:#f5fafd;
+  --swiper-navigation-size: 18px;
+  background:rgba(6,13,20,0.4);
+  width:34px; height:34px; border-radius:50%;
+  backdrop-filter: blur(6px);
+}
+.vehicle-card .swiper-button-next::after,
+.vehicle-card .swiper-button-prev::after{ font-size:16px; font-weight:700; }
+
+.vehicle-card .body .btn{ margin-top:6px; width:100%; }
+
+@media (max-width: 768px){
+  .vehicles-hero{ padding:2.6rem 0 0.5rem; }
+}

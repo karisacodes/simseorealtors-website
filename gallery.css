@@ -1,0 +1,14 @@
+/* ==========================================================================
+   SIMSEO REALTORS — gallery.html specific layout
+   Design tokens, glass, nav, footer, modal etc. live in theme.css
+   ========================================================================== */
+
+body{ padding-top:96px; }
+
+.gallery-hero{ padding:3.6rem 0 1rem; text-align:center; }
+
+.property-gallery{ padding-top:1rem; }
+
+@media (max-width: 768px){
+  .gallery-hero{ padding:2.6rem 0 0.5rem; }
+}
